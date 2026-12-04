@@ -779,6 +779,8 @@ export const deOverrides = {
       mcp: 'MCP',
       archivedChats: 'Archivierte Chats',
       sessions: 'Sessions',
+      usage: 'Nutzung',
+      system: 'System',
       backup: 'Sicherung & Übertragung',
       backupOnly: 'Sicherung',
       about: 'Über',
@@ -2006,10 +2008,10 @@ export const deOverrides = {
         invoices: 'Rechnungen',
         plan: 'Tarif',
         paymentAndCredits: 'Zahlung & Credits',
-        usage: 'Nutzung'
+        usage: 'Tariflimits'
       },
       usage: {
-        title: 'Nutzung'
+        title: 'Tariflimits'
       },
       buyCredits: {
         customAmount: 'Eigener Credit-Betrag',
@@ -2745,6 +2747,15 @@ export const deOverrides = {
     commandCenter: 'Command Center',
     appearance: 'Darstellung',
     settings: 'Einstellungen',
+    allAgents: 'Alle Agenten',
+    agentLabel: 'Agent',
+    portalBilling: 'Abrechnung und Guthaben werden im Portal verwaltet',
+    status: 'Status',
+    troubleshooting: 'Fehlerbehebung',
+    logs: 'Protokolle',
+    thisDevice: 'Dieses Gerät',
+    activeChats: 'Aktive Chats',
+    versionLabel: 'Version',
     changeTheme: 'Design wechseln',
     changeColorMode: 'Farbmodus wechseln…',
     pets: {

@@ -775,6 +775,8 @@ export const en: Translations = {
       mcp: 'MCP',
       archivedChats: 'Archived Chats',
       sessions: 'Sessions',
+      usage: 'Usage',
+      system: 'System',
       backup: 'Backup & Transfer',
       backupOnly: 'Backup',
       about: 'About',
@@ -1655,10 +1657,10 @@ export const en: Translations = {
 
         plan: 'Plan',
         paymentAndCredits: 'Payment & credits',
-        usage: 'Usage'
+        usage: 'Plan limits'
       },
       usage: {
-        title: 'Usage'
+        title: 'Plan limits'
       },
       buyCredits: {
         customAmount: 'Custom credit amount',
@@ -2385,6 +2387,15 @@ export const en: Translations = {
     commandCenter: 'Command Center',
     appearance: 'Appearance',
     settings: 'Settings',
+    allAgents: 'All agents',
+    agentLabel: 'Agent',
+    portalBilling: 'Billing and credits are managed in Portal',
+    status: 'Status',
+    troubleshooting: 'Troubleshooting',
+    logs: 'Logs',
+    thisDevice: 'This device',
+    activeChats: 'Active chats',
+    versionLabel: 'Version',
     changeTheme: 'Change theme',
     changeColorMode: 'Change color mode…',
     pets: {

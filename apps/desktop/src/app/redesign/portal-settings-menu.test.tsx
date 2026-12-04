@@ -47,12 +47,25 @@ afterEach(() => {
 })
 
 describe('the global Settings menu after the sidebar removal (HADESK-371)', () => {
-  it('lists Providers & Keys directly under Account & Plan', () => {
+  it('lists Providers & Keys directly under Account & Plan, then Usage', () => {
     mount()
     const items = within(openMenu()).getAllByRole('menuitem')
 
     expect(items[0]?.textContent).toBe(labels.accountPlan)
     expect(items[1]?.textContent).toBe('Providers & Keys')
+    expect(items[2]?.textContent).toBe('Usage')
+    expect(items.find(item => item.textContent === 'System')).toBeTruthy()
+  })
+
+  it('opens System as a Settings page, never a status popover', () => {
+    mount()
+    fireEvent.click(within(openMenu()).getByRole('menuitem', { name: 'System' }))
+
+    const { pathname, params } = destination()
+
+    expect(pathname).toBe('/settings')
+    expect(params.get('tab')).toBe('system')
+    expect(screen.queryByRole('button', { name: 'Settings' })).toBeTruthy()
   })
 
   it('opens the active agent page on its Providers & Keys section', () => {
