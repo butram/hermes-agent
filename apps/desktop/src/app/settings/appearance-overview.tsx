@@ -19,7 +19,7 @@ import { $artworkChoice, NO_ARTWORK, setArtworkShown } from '../redesign/artwork
 import { appearanceOverviewCopy } from './appearance-overview-copy'
 import { RedesignedInterfaceToggle } from './interface-mode-settings'
 import { ListRow, RowFootnoteAction, SettingsContent, ToggleRow } from './primitives'
-import { SettingsCard, SettingsDisclosure } from './settings-card'
+import { SettingsCard, SettingsDisclosure, SettingsGroup } from './settings-card'
 import { SETTING_IDS, settingElementId } from './settings-manifest'
 import { forHost, useSettingsPagesCopy } from './settings-pages-copy'
 import { useSettingDeepLink } from './use-setting-deep-link'
@@ -66,19 +66,21 @@ export function AppearanceOverview({ advanced }: AppearanceOverviewProps) {
         {copy.intro}
       </p>
       <div className="appearance-overview" data-slot="appearance-overview">
-        <section aria-label={t.settings.appearance.themeTitle} className="appearance-mode-section appearance-make-it-yours" id={settingElementId(ids.theme)}>
-          <div className="global-settings-section-head">
+        <section
+          aria-label={t.settings.appearance.themeTitle}
+          className="appearance-mode-section appearance-make-it-yours"
+          id={settingElementId(ids.theme)}
+        >
+          <div className="portal-section-head global-settings-section-head">
             <h3>{t.settings.appearance.themeTitle}</h3>
-            <span>{forHost(pages.savedHere)}</span>
+            <div className="portal-section-trailing">
+              <span className="portal-section-meta">{forHost(pages.savedHere)}</span>
+            </div>
           </div>
           <MakeItYours />
         </section>
 
-        <section aria-label={copy.reading} className="global-settings-section">
-          <div className="global-settings-section-head">
-            <h3>{copy.reading}</h3>
-            <span>{forHost(pages.savedHere)}</span>
-          </div>
+        <SettingsGroup meta={forHost(pages.savedHere)} title={copy.reading}>
           <SettingsCard>
             <RedesignedInterfaceToggle />
             <ListRow
@@ -137,7 +139,7 @@ export function AppearanceOverview({ advanced }: AppearanceOverviewProps) {
               />
             )}
           </SettingsCard>
-        </section>
+        </SettingsGroup>
 
         <SettingsDisclosure
           description={copy.advancedDescription}
